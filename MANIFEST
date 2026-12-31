@@ -168,6 +168,7 @@ lib/SNMP/Info/Layer3/Timetra.pm
 lib/SNMP/Info/Layer3/VMware.pm
 lib/SNMP/Info/Layer3/VOSS.pm
 lib/SNMP/Info/Layer3/VyOS.pm
+lib/SNMP/Info/Layer3/Westermo.pm
 lib/SNMP/Info/Layer3/Whiterabbit.pm
 lib/SNMP/Info/Layer7.pm
 lib/SNMP/Info/Layer7/APC.pm
@@ -364,6 +365,7 @@ xt/lib/Test/SNMP/Info/Layer3/Timetra.pm
 xt/lib/Test/SNMP/Info/Layer3/VMware.pm
 xt/lib/Test/SNMP/Info/Layer3/VOSS.pm
 xt/lib/Test/SNMP/Info/Layer3/VyOS.pm
+xt/lib/Test/SNMP/Info/Layer3/Westermo.pm
 xt/lib/Test/SNMP/Info/Layer7.pm
 xt/lib/Test/SNMP/Info/Layer7/APC.pm
 xt/lib/Test/SNMP/Info/Layer7/Arbor.pm

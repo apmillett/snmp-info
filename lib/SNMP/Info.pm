@@ -1332,6 +1332,12 @@ Subclass for VyOS routers.
 
 See documentation in L<SNMP::Info::Layer3::VyOS> for details.
 
+=item SNMP::Info::Layer3::Westermo
+
+Subclass for Westermo Wolverine and RedFox Industrial devices running WeOS.
+
+See documentation in L<SNMP::Info::Layer3::Westermo> for details.
+
 =item SNMP::Info::Layer3::Whiterabbit
 
 Subclass for whiterabbit devices.
@@ -2873,6 +2879,13 @@ sub device_type {
         print "SNMP::Info $VERSION\n";
         print "SNMP::Info::device_type() layers:$layers id:$id sysDescr:\"$desc\"\n";
     }
+
+    # Wolverine and RedFox Industrial both report the Westermo root OID.
+    # Use the observed WeOS descriptions before checking sysServices.
+    return 'SNMP::Info::Layer3::Westermo'
+        if $soid =~ /\A\.?1\.3\.6\.1\.4\.1\.16177\z/
+        && $desc =~ /\A Westermo\ (?:Wolverine|RedFox\ Industrial), \s+
+            primary: \s+ v?\d+(?:\.\d+)+ (?:,|\s|\z)/ix;
 
     # These SwOS switches report the generic MikroTik OID without sysServices.
     return 'SNMP::Info::Layer2::MikrotikSwOS'
