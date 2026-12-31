@@ -18,7 +18,7 @@ sub setup : Tests(setup) {
     );
 }
 
-sub device_type : Tests(7) {
+sub device_type : Tests(8) {
     my $info  = shift->{info};
     my $class = 'SNMP::Info::Layer3::Westermo';
 
@@ -34,18 +34,24 @@ sub device_type : Tests(7) {
     $info->{_id} = '1.3.6.1.4.1.16177';
     is( $info->device_type(), $class, 'Enterprise OID without leading dot' );
 
+    # System walk from the Lynx running WeOS 4 in issue #528.
+    $info->{_id} = '.1.3.6.1.4.1.16177';
+    $info->{_description}
+        = 'Westermo Lynx, primary: v4.32.5, backup: v4.32.2, bootloader: v2017.12.0-8';
+    is( $info->device_type(), $class, 'Lynx running WeOS' );
+
     $info->{_id} = '.1.3.6.1.4.1.161770';
     is( $info->device_type(), 'SNMP::Info::Layer3',
         'Similar enterprise number keeps the generic class' );
 
     $info->{_id} = '.1.3.6.1.4.1.16177.1.2';
     is( $info->device_type(), 'SNMP::Info::Layer3',
-        'Westermo Lynx product branch keeps the generic class' );
+        'Legacy Lynx product branch keeps the generic class' );
 
     $info->{_id}          = '.1.3.6.1.4.1.16177';
     $info->{_description} = 'Westermo Lynx';
     is( $info->device_type(), 'SNMP::Info::Layer3',
-        'Westermo enterprise alone keeps the generic class' );
+        'Lynx description without primary firmware keeps the generic class' );
 }
 
 sub vendor : Tests(1) {

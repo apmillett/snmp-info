@@ -73,9 +73,9 @@ SNMP::Info Developers
 
 =head1 DESCRIPTION
 
-Subclass for Westermo Wolverine and RedFox Industrial devices that report
-the Westermo enterprise root C<.1.3.6.1.4.1.16177> as C<sysObjectID> and
-identify the primary WeOS firmware version in C<sysDescr>.
+Subclass for Westermo Lynx, Wolverine and RedFox Industrial devices that
+report the Westermo enterprise root C<.1.3.6.1.4.1.16177> as C<sysObjectID>
+and identify the primary WeOS firmware version in C<sysDescr>.
 
 =head2 Inherited Classes
 
